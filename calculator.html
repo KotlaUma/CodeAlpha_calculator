@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Gallery</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+      padding: 20px;
+      color: #333;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px;
+      padding: 10px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s, filter 0.3s;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      filter: brightness(90%);
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    .lightbox img {
+      width: 80%;
+      max-width: 700px;
+      border-radius: 10px;
+    }
+    .close, .prev, .next {
+      position: absolute;
+      color: white;
+      font-size: 2rem;
+      cursor: pointer;
+      padding: 10px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+    }
+    .close { top: 20px; right: 30px; }
+    .prev { left: 30px; }
+    .next { right: 30px; }
+  </style>
+</head>
+<body>
+  <h1>Responsive Image Gallery</h1>
+  <div class="gallery">
+    <img src="https://picsum.photos/id/1015/400/300" alt="Gallery Image">
+    <img src="https://picsum.photos/id/1025/400/300" alt="Gallery Image">
+    <img src="https://picsum.photos/id/1035/400/300" alt="Gallery Image">
+    <img src="https://picsum.photos/id/1045/400/300" alt="Gallery Image">
+    <img src="https://picsum.photos/id/1055/400/300" alt="Gallery Image">
+    <img src="https://picsum.photos/id/1065/400/300" alt="Gallery Image">
+  </div>
+
+  <div class="lightbox">
+    <span class="close">&times;</span>
+    <span class="prev">&#10094;</span>
+    <img src="" alt="Large View">
+    <span class="next">&#10095;</span>
+  </div>
+
+  <script>
+    const images = document.querySelectorAll('.gallery img');
+    const lightbox = document.querySelector('.lightbox');
+    const lightboxImg = lightbox.querySelector('img');
+    const closeBtn = document.querySelector('.close');
+    const nextBtn = document.querySelector('.next');
+    const prevBtn = document.querySelector('.prev');
+
+    let index = 0;
+
+    images.forEach((img, i) => {
+      img.addEventListener('click', () => {
+        lightbox.style.display = 'flex';
+        lightboxImg.src = img.src;
+        index = i;
+      });
+    });
+
+    closeBtn.addEventListener('click', () => lightbox.style.display = 'none');
+    nextBtn.addEventListener('click', nextImage);
+    prevBtn.addEventListener('click', prevImage);
+
+    function nextImage() {
+      index = (index + 1) % images.length;
+      lightboxImg.src = images[index].src;
+    }
+
+    function prevImage() {
+      index = (index - 1 + images.length) % images.length;
+      lightboxImg.src = images[index].src;
+    }
+
+    lightbox.addEventListener('click', e => {
+      if (e.target === lightbox) lightbox.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
+Next, I can give you the Task 2 — Calculator code (fully functional with keyboard support).
+Would you like me to include that right below this one (so both can be copied together)?
+
+You said:
+ok
+ChatGPT said:
+Perfect 👍 Here's the Task 2: Calculator — clean, responsive, and keyboard-supported version using HTML, CSS, and JavaScript.
+
+🧮 Task 2 — Calculator
+Features:
+
+Performs +, -, ×, ÷
+
+Handles clear, delete, and keyboard input
+
+Styled with CSS for smooth UI
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #6e8efb, #a777e3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .calculator {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      width: 320px;
+      padding: 20px;
+    }
+    .display {
+      width: 100%;
+      height: 60px;
+      font-size: 1.8rem;
+      text-align: right;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #f3f3f3;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #eaeaea;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:hover { background: #dcdcdc; }
+    button:active { transform: scale(0.97); }
+    .operator { background: #ffb84d; }
+    .operator:hover { background: #ffa31a; }
+    .equal {
+      background: #4CAF50;
+      color: white;
+      grid-column: span 2;
+    }
+    .equal:hover { background: #45a049; }
+    .clear { background: #f44336; color: white; }
+    .clear:hover { background: #e53935; }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <input type="text" class="display" id="display" disabled>
+    <div class="buttons">
+      <button class="clear">C</button>
+      <button class="delete">DEL</button>
+      <button class="operator">÷</button>
+      <button class="operator">×</button>
+
+      <button>7</button>
+      <button>8</button>
+      <button>9</button>
+      <button class="operator">-</button>
+
+      <button>4</button>
+      <button>5</button>
+      <button>6</button>
+      <button class="operator">+</button>
+
+      <button>1</button>
+      <button>2</button>
+      <button>3</button>
+      <button class="equal">=</button>
+
+      <button>0</button>
+      <button>.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    const buttons = document.querySelectorAll('button');
+    let expression = '';
+
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        const value = button.textContent;
+
+        if (value === 'C') {
+          expression = '';
+          display.value = '';
+        } 
+        else if (value === 'DEL') {
+          expression = expression.slice(0, -1);
+          display.value = expression;
+        } 
+        else if (value === '=') {
+          try {
+            let result = expression.replace(/×/g, '*').replace(/÷/g, '/');
+            display.value = eval(result);
+            expression = display.value;
+          } catch {
+            display.value = 'Error';
+            expression = '';
+          }
+        } 
+        else {
+          expression += value;
+          display.value = expression;
+        }
+      });
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', e => {
+      if (/[0-9+\-*/.]/.test(e.key)) {
+        expression += e.key.replace('*', '×').replace('/', '÷');
+        display.value = expression;
+      } else if (e.key === 'Enter') {
+        try {
+          let result = expression.replace(/×/g, '*').replace(/÷/g, '/');
+          display.value = eval(result);
+          expression = display.value;
+        } catch {
+          display.value = 'Error';
+          expression = '';
+        }
+      } else if (e.key === 'Backspace') {
+        expression = expression.slice(0, -1);
+        display.value = expression;
+      } else if (e.key === 'Escape') {
+        expression = '';
+        display.value = '';
+      }
+    });
+  </script>
+</body>
+</html>
